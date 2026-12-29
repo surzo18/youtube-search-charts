@@ -1,54 +1,35 @@
-# Youtube API searcher
+# YouTube search and charts
 
-Custom youtube search engine for education purposes. This app connect to API throught API key from Google Console.
-This app consists from search engine and charts.
+A JavaScript project from 2019 that combines YouTube search with a Chart.js view of locally stored search activity.
 
-![ApplicationPreview](preview.png)
+![Search interface and chart](preview.png)
 
-## Getting Started
+## Project status
 
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes. See deployment for notes on how to deploy the project on a live system.
+This is an educational snapshot. The original API key no longer works. The screenshot above shows the original interface without requiring a live connection.
 
-### You should know
+## How it fits together
 
-This projects work only in chrome for now becouse it uses modules. 
-If you want use other  browsers you need to install *babel* and *webpack* to built javascript.
+- [main.js](js/main.js) connects the page, API client and chart.
+- [youtubeApi.js](js/youtubeApi.js) contains the original YouTube API integration.
+- [chartRunner.js](js/chartRunner.js) sorts local storage entries by count and selects the top five.
+- [index.html](index.html) loads Chart.js locally and several UI dependencies from external CDNs.
 
-Use your own API key. The one is used doesn't work anymore.
+## Inspect the interface locally
 
-### Prerequisites
+With npm and Python 3 available, run these commands from the repository root:
 
-You need to install [**npm**](https://www.npmjs.com/get-npm) before start here.
-
-We used some third partys tools and frameworks for this project:
-
-1.Chart.js
-2.Bootstrap with JQuery. 
-3.Font Awesome
-
-They are linked directly to index.html by link, so you don't need download anything. You just have to run npm install from termin in your project directory after you cloned it.
-
-### Installing
-
-```
-npm install
+```sh
+npm ci
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-This download all depedencies. After that **you need to update your YoutubeApi Key in YoutubeApi.js file.**
-
-## Built With
-
-* [Bootstrap](https://getbootstrap.com) - The web CSS framework
-* [Npm](https://www.npmjs.com) - Package manager
-* [JQuery](https://jquery.com) - Javascript Libary
-* [Chart.js](https://www.chartjs.org) - Javascript libary for charts
-* [Font Awesome](https://fontawesome.com) - Font Icons Libary
+Open [localhost:8000](http://127.0.0.1:8000). Live search requires a working YouTube Data API configuration. Keep any local configuration out of commits. The original project does not include automated tests.
 
 ## Authors
 
-* **Adrián Mindek** - *Initial work* - [Surzo18](https://github.com/surzo18)
+* **Adrián Mindek** · [surzo18](https://github.com/surzo18)
 
 ## License
 
 Free for use and sharing.
-
