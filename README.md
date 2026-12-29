@@ -6,7 +6,7 @@ A JavaScript project from 2019 that combines YouTube search with a Chart.js view
 
 ## Project status
 
-This is an educational snapshot. The original API key no longer works. The screenshot above shows the original interface without requiring a live connection.
+This is an educational snapshot. The public version runs in demo mode. Enter search terms, then open the chart to see the five most frequent terms stored in your browser. Live YouTube requests are disabled.
 
 ## How it fits together
 
@@ -17,14 +17,14 @@ This is an educational snapshot. The original API key no longer works. The scree
 
 ## Inspect the interface locally
 
-With npm and Python 3 available, run these commands from the repository root:
+Run these commands from the repository root with npm and Python 3 installed.
 
 ```sh
 npm ci
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost:8000](http://127.0.0.1:8000). Live search requires a working YouTube Data API configuration. Keep any local configuration out of commits. The original project does not include automated tests.
+Open [localhost:8000](http://127.0.0.1:8000). Use sample queries. Clear site data to reset the chart. The page loads third-party styling and UI scripts from CDNs.
 
 ## Authors
 

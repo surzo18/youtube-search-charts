@@ -5,7 +5,7 @@ import {htmlBuilder} from "./htmlBuilder.js";
 export const youtubeApi = function() {
 
     /** Api Key for youtube **/
-    const APIkey = "YOUR_YOUTUBE_API_KEY___________________";
+    const APIkey = "";
     /** baseURI for youtube search **/
     const  BASE_URI = "https://www.googleapis.com/youtube/v3/search?";
 
@@ -23,6 +23,7 @@ export const youtubeApi = function() {
         let loader = pageRunner.getLoader();
         pageRunner.toggleElementVisibylity(loader);
 
+        document.getElementById("demo-status").textContent = "";
         let form = document.getElementById('youtubeForm');
         let data = formValidator.validateInputs(form);
         clearResultList();
@@ -33,6 +34,13 @@ export const youtubeApi = function() {
         }
 
         pageRunner.saveDataToLocalStorage(data);
+
+        if (!APIkey) {
+            pageRunner.toggleElementVisibylity(loader);
+            document.getElementById("demo-status").textContent =
+                "Demo mode. Query saved locally. Open the chart to view search counts.";
+            return;
+        }
 
         let URL = makeURL(data);
         requestData(URL);
@@ -91,6 +99,7 @@ export const youtubeApi = function() {
      * Request data throught ajax and set response function
      */
     function requestData(URI){
+        if (!APIkey) return;
         let xhr = new XMLHttpRequest();
         xhr.open('GET', URI);
 
@@ -164,7 +173,7 @@ export const youtubeApi = function() {
      * @returns {string}
      */
     function makeURL(data,pageToken = '') {
-        URL = BASE_URI + 'key=' +APIkey + '&' + 'part=snippet&' + 'q=' +  data.query  + '&maxResults=9'
+        let URL = BASE_URI + 'key=' +APIkey + '&' + 'part=snippet&' + 'q=' +  data.query  + '&maxResults=9'
             +'&type=video';
 
         oldData = data;
